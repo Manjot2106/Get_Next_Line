@@ -6,7 +6,7 @@
 /*   By: msingh <msingh@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/10 11:01:36 by msingh            #+#    #+#             */
-/*   Updated: 2026/01/03 10:30:13 by msingh           ###   ########.fr       */
+/*   Updated: 2025/11/14 08:55:50 by msingh           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -78,12 +78,10 @@ static char	*ft_search(char *buffer, int fd)
 	while (!ft_strchr(sta, '\n') && rd > 0)
 	{
 		rd = read(fd, buffer, BUFFER_SIZE);
-		if (rd <= 0)
-			break ;
+		if (rd == -1)
+			return (buffer[0] = '\0', free(sta), NULL);
 		buffer[rd] = '\0';
 		sta = ft_join(sta, buffer);
-		if (!sta)
-			return (NULL);
 	}
 	line = ft_str(sta);
 	if (!line || ft_strlen(line) < 1)
@@ -116,23 +114,4 @@ char	*get_next_line(int fd)
 	}
 	str = ft_search(buffer, fd);
 	return (str);
-}
-
-int	main(void)
-{
-	int		fd;
-	char	*line;
-	int		i;
-
-	i = 0;
-	fd = open("get_next_line.c", O_RDONLY);
-	// line = get_next_line(fd);
-	while (i < 2)
-	{
-		line = get_next_line(fd);
-		printf("%s\n", line);
-		free(line);
-		i++;
-	}
-	close(fd);
 }

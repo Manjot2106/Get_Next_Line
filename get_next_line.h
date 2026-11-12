@@ -23,8 +23,8 @@
 #  define BUFFER_SIZE	4242
 # endif
 
-# if     BUFFER_SIZE < 0
-#  undef  BUFFER_SIZE
+# if BUFFER_SIZE < 0
+#  undef BUFFER_SIZE
 #  define BUFFER_SIZE 0
 # endif
 

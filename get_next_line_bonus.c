@@ -80,7 +80,7 @@ static char	*ft_search(char *buffer, int fd)
 	{
 		rd = read(fd, buffer, BUFFER_SIZE);
 		if (rd == -1)
-			break ;
+			return (buffer[0] = '\0', free(sta), NULL);
 		buffer[rd] = '\0';
 		tmp = ft_join(sta, buffer);
 		sta = tmp;
@@ -117,15 +117,3 @@ char	*get_next_line(int fd)
 	str = ft_search(buffer[fd], fd);
 	return (str);
 }
-
-// int	main(void)
-// {
-// 	int		fd;
-// 	char	*line;
-
-// 	fd = open("test.txt", O_RDONLY);
-// 	line = get_next_line(fd);
-// 	printf("%s", line);
-// 	free(line);
-// 	close(fd);
-// }

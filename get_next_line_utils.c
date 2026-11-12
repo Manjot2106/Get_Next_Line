@@ -6,7 +6,7 @@
 /*   By: msingh <msingh@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/10 11:41:46 by msingh            #+#    #+#             */
-/*   Updated: 2026/01/03 10:29:36 by msingh           ###   ########.fr       */
+/*   Updated: 2025/11/13 16:33:20 by msingh           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,20 +24,20 @@ int	ft_strlen(const char *str)
 
 char	*ft_strchr(const char *str, int c)
 {
-	int	i;
+	char	t;
+	int		i;
 
-	if (!str)
-		return (NULL);
 	i = 0;
+	t = (char)c;
 	while (str[i])
 	{
-		if (str[i] == (char)c)
+		if (str[i] == t)
 			return ((char *)&str[i]);
 		i++;
 	}
-	if (c == '\0')
+	if ((char)c == '\0')
 		return ((char *)&str[i]);
-	return (NULL);
+	return (0);
 }
 
 char	*ft_strdup(const char *src)
